@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.1
+- Updating from 1.0.0: copy only the two DLLs and `package.json` over the old ones and keep your own `config.json` (the zip holds a stock config that would overwrite yours).
 - New client setting `Names > LatinNames` (on by default): Russian player names, such as random scav names, now show in Latin letters in Discord. Turn it off to keep the original names.
 
 ## 1.0.0

@@ -27,6 +27,8 @@ No screenshots, on purpose. Everyone's PC times them differently, so you get cle
 3. Open `SPT_Runtime\user\mods\TownCrier\config\config.json` and replace `WEBHOOK_URL` with your Discord webhook.
 4. Start the server. Each player that should report raids needs the **client DLL** (the BepInEx part). If you use a sync tool for your friends' game folders, put the client folder on its list.
 
+**Updating an existing install?** Don't extract the whole zip over it: the zip holds a fresh `config.json` that would replace yours (webhook and all). Copy only `TownCrier.Client.dll`, `TownCrier.Server.dll` and `package.json` from the zip and keep your own `config.json`.
+
 ## Settings (`config\config.json`, server)
 - `webhooks`: one or more Discord webhooks (`name`, `url`). Every event goes to each of them.
 - `username`: the name posts show in Discord. Default `Town Crier`, so you don't have to rename the webhook in Discord. Leave it blank (`""`) to use the webhook's own name. Discord doesn't allow names containing "discord" or "clyde".
