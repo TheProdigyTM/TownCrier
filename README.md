@@ -62,3 +62,7 @@ Run `BUILD.bat`, or `BUILD.bat "C:\path\to\your\SPT"` if your install isn't at `
 Town Crier is a rewrite for SPT 5.0 based on **Discord Raid Feed by ShaneeexD** (MIT). The idea, the event structure and the original code come from that mod, and its copyright notice is kept in `LICENSE`. Released with ShaneeexD's blessing: he was asked first and said go ahead. Thanks for the original! Loot valuation was inspired by Loot Net by 20fpsguy; no Loot Net code is used.
 
 Made by TheProdigalGoob. MIT licensed.
+
+## Questions, bugs, ideas?
+Join the Goob's Workshop Discord: https://discord.gg/S4J2jrF7q2
+All my mods are free. Bug reports and requests are welcome there.
