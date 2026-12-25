@@ -1,0 +1,8 @@
+{
+  "name": "town-crier",
+  "author": "TheProdigalGoob",
+  "version": "1.0.0",
+  "license": "MIT",
+  "main": "TownCrier.Server.dll",
+  "sptVersion": "~5.0.0"
+}

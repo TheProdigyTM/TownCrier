@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "webhooks": [
+    {
+      "name": "Main Discord",
+      "url": "WEBHOOK_URL",
+      "configUrl": ""
+    }
+  ],
+  "refreshIntervalMinutes": 30,
+  "requestTimeoutSeconds": 15,
+  "maxRetries": 3,
+  "username": "Town Crier",
+  "settings": {
+    "events": {
+      "deaths": true,
+      "extracts": true,
+      "runThroughs": true,
+      "loot": true,
+      "quests": true,
+      "bossKills": true,
+      "levelUps": true,
+      "achievements": true
+    },
+    "loot": { "minimumValue": 500000 },
+    "filters": { "minimumRaidDuration": 0, "ignoredMaps": [] }
+  }
+}
