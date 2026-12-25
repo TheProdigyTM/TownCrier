@@ -13,9 +13,12 @@ internal static class EventSender
     // Must match the server's RaidEventType order: Death, Extract, RunThrough, Loot, Quest, BossKill, LevelUp, Achievement
     public const int Death = 0, Extract = 1, RunThrough = 2, Loot = 3, Quest = 4, BossKill = 5, LevelUp = 6, Achievement = 7;
 
+    private static bool LatinNamesOn() { try { return Plugin.LatinNames.Value; } catch { return false; } }
+
     public static void Send(int type, string player, int level, string mapId, double raidSeconds, Dictionary<string, string>? fields = null)
     {
         if (!Plugin.Enabled.Value) return;
+        if (LatinNamesOn() && !string.IsNullOrWhiteSpace(player)) player = Loc.Readable(player);
         var payload = new Dictionary<string, object?>
         {
             ["type"] = type,

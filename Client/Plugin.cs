@@ -12,7 +12,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string Guid = "com.theprodigalgoob.towncrier";
     public const string Name = "Town Crier Client";
-    public const string Version = "1.0.0";
+    public const string Version = "1.0.1";
 
     internal static QuietLog Logger = null!;
     internal static ConfigEntry<bool> Enabled = null!;
@@ -24,6 +24,7 @@ public sealed class Plugin : BasePlugin
     internal static ConfigEntry<bool> QuestEvents = null!;
     internal static ConfigEntry<bool> LevelUpEvents = null!;
     internal static ConfigEntry<bool> AchievementEvents = null!;
+    internal static ConfigEntry<bool> LatinNames = null!;
 
     public override void Load()
     {
@@ -37,6 +38,8 @@ public sealed class Plugin : BasePlugin
         QuestEvents = Config.Bind("Events", "Quests", true, "Report completed quests.");
         LevelUpEvents = Config.Bind("Events", "LevelUps", true, "Report level-ups.");
         AchievementEvents = Config.Bind("Events", "Achievements", true, "Report achievement unlocks.");
+
+        LatinNames = Config.Bind("Names", "LatinNames", true, "Show Russian (Cyrillic) player names in Latin letters in Discord, for example a scav name like Danila Robokop. Turn off to post the names exactly as the game has them.");
 
         Log.LogInfo($"{Name} {Version} loaded. Reporting raid events to your server.");
         if (Enabled.Value) RaidHooks.Install();

@@ -20,7 +20,7 @@ public sealed record TownCrierMetadata : IModMetadata
     public string Name { get; init; } = "Town Crier: Raid Reports for Discord";
     public string Author { get; init; } = "TheProdigalGoob";
     public List<string> Contributors { get; init; } = ["ShaneeexD (original Discord Raid Feed)"];
-    public Version Version { get; init; } = new("1.0.0");
+    public Version Version { get; init; } = new("1.0.1");
     public Range SptVersion { get; init; } = new("~5.0.0");
     public bool HasPrepatcher { get; init; }
     public List<string> Incompatibilities { get; init; } = [];

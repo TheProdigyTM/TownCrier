@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.1
+- New client setting `Names > LatinNames` (on by default): Russian player names, such as random scav names, now show in Latin letters in Discord. Turn it off to keep the original names.
+
 ## 1.0.0
 First release of Town Crier, a rewrite of Discord Raid Feed for SPT 5.0 (server + client).
 

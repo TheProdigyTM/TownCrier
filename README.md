@@ -47,6 +47,7 @@ No screenshots, on purpose. Everyone's PC times them differently, so you get cle
 - **FIR Loot Value**: what you picked up in raid.
 - **Total Inventory Value**: everything counted, meaning spawn gear plus found loot.
 - Anything in your **secure container at raid start** is ignored for good. Loot you find still counts, even if you move it into the secure container.
+- **Names**: Russian (Cyrillic) names, like random scav names, are shown in Latin letters by default. Turn off `Names > LatinNames` in the client config to post them as the game has them.
 - **Prices** come from the server's own flea price table, so no other mod is needed. Items without a flea price count as 0.
 - A kill on yourself shows as "Self-inflicted". Cyrillic bot names are turned into Latin letters when the game can't translate them.
 - **Bosses reported:** Reshala, Killa, Glukhar, Sanitar, Tagilla, Knight, Shturman, Zryachiy, Kaban, Kollontay, Partisan, Cultist Priest and Santa.
