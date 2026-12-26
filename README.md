@@ -58,11 +58,12 @@ No screenshots, on purpose. Everyone's PC times them differently, so you get cle
 You need the .NET 10 SDK and an SPT 5.0 install. The projects read the SPT and BepInEx DLLs from your install (read only, nothing is copied into it).
 Run `BUILD.bat`, or `BUILD.bat "C:\path\to\your\SPT"` if your install isn't at `D:\SPT 5.0`. The zip lands in `Server\bin\TownCrier.zip`.
 
+## 💬 Join the Discord
+
+Found a bug? Got an idea? Want to yell at the bots? Come hang out in Goob's Workshop, where I take requests and break things on purpose: https://discord.gg/S4J2jrF7q2
+
 ## Credits
 Town Crier is a rewrite for SPT 5.0 based on **Discord Raid Feed by ShaneeexD** (MIT). The idea, the event structure and the original code come from that mod, and its copyright notice is kept in `LICENSE`. Released with ShaneeexD's blessing: he was asked first and said go ahead. Thanks for the original! Loot valuation was inspired by Loot Net by 20fpsguy; no Loot Net code is used.
 
 Made by TheProdigalGoob. MIT licensed.
 
-## Questions, bugs, ideas?
-Join the Goob's Workshop Discord: https://discord.gg/S4J2jrF7q2
-All my mods are free. Bug reports and requests are welcome there.
