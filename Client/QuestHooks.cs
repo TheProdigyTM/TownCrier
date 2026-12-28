@@ -43,7 +43,11 @@ internal sealed class QuestFinishPatch : ModulePatch
             var quest = __args.Length > 0 ? __args[0] : null;
             if (quest == null) return;
             var template = RaidState.Get(quest, "Template");
-            var name = RaidState.Get(template, "Name")?.ToString() ?? RaidState.Get(quest, "Id")?.ToString() ?? "?";
+            // The template's Name can come back as an empty string (not null), which used to post a blank quest.
+            // Fall back to the quest id and send the id along; the server turns it into the real quest name.
+            var questId = RaidState.Get(quest, "Id")?.ToString() ?? "";
+            var rawName = RaidState.Get(template, "Name")?.ToString();
+            var name = !string.IsNullOrWhiteSpace(rawName) ? rawName! : (!string.IsNullOrWhiteSpace(questId) ? questId : "?");
             var traderId = RaidState.Get(template, "TraderId")?.ToString() ?? "?";
 
             // safety: same quest twice within 5s = ignore
@@ -58,7 +62,7 @@ internal sealed class QuestFinishPatch : ModulePatch
             if (string.IsNullOrWhiteSpace(nick)) { Plugin.Logger.LogWarning("[quest] could not resolve local player, nothing sent."); return; }
 
             var map = RaidState.InRaid ? RaidState.MapId : "Hideout / Stash";
-            var fields = new System.Collections.Generic.Dictionary<string, string> { ["Quest"] = name, ["Trader"] = LocalPlayer.TraderName(traderId) };
+            var fields = new System.Collections.Generic.Dictionary<string, string> { ["Quest"] = name, ["QuestId"] = questId, ["Trader"] = LocalPlayer.TraderName(traderId) };
             Plugin.Logger.LogInfo($"[quest] sending Quest event: player={nick} level={lvl} map={map} quest='{name}' trader={fields["Trader"]}");
             EventSender.Send(EventSender.Quest, nick!, lvl, map, 0, fields);
             RaidState.NoteLevel(nick, lvl, map);

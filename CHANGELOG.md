@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.2
+- **Fixed: some Quest Complete cards had a blank quest name.** The game sometimes hands over an empty name for a quest. Town Crier now sends the quest id as well, and the server looks up the real quest name. Update **both** DLLs (client and server), and keep your own `config.json`.
+
 ## 1.0.1
 - Updating from 1.0.0: copy only the two DLLs and `package.json` over the old ones and keep your own `config.json` (the zip holds a stock config that would overwrite yours).
 - New client setting `Names > LatinNames` (on by default): Russian player names, such as random scav names, now show in Latin letters in Discord. Turn it off to keep the original names.

@@ -12,7 +12,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string Guid = "com.theprodigalgoob.towncrier";
     public const string Name = "Town Crier Client";
-    public const string Version = "1.0.1";
+    public const string Version = "1.0.2";
 
     internal static QuietLog Logger = null!;
     internal static ConfigEntry<bool> Enabled = null!;

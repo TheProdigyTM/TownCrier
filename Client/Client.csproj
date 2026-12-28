@@ -8,7 +8,7 @@
     <OutputType>Library</OutputType>
     <AssemblyName>TownCrier.Client</AssemblyName>
     <RootNamespace>TownCrier.Client</RootNamespace>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- Game folder is only READ for references. Nothing is ever copied into it by this project. -->
     <SptDir Condition="'$(SptDir)' == ''">D:\SPT 5.0</SptDir>

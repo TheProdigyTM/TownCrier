@@ -1,5 +1,6 @@
 using System.Globalization;
 using SPTarkov.DI.Annotations;
+using SPTarkov.Server.Core.Services.Locales;
 using TownCrier.Server.Discord;
 using TownCrier.Server.Events;
 using TownCrier.Server.Utils;
@@ -7,12 +8,35 @@ using TownCrier.Server.Utils;
 namespace TownCrier.Server.Services;
 
 [Injectable(InjectionType.Singleton)]
-public sealed class EventManager(DiscordWebhookService discord, ConfigService config, Log log)
+public sealed class EventManager(DiscordWebhookService discord, ConfigService config, Log log, LocaleService localeService)
 {
+    private static bool LooksLikeId(string? text) =>
+        text is { Length: 24 } && text.All(Uri.IsHexDigit);
+
+    /// <summary>A quest the client could not name arrives as blank or as its id. Look the real name up in the
+    /// game's English text: key "&lt;quest id&gt; name".</summary>
+    private void FillQuestName(RaidEvent e)
+    {
+        try
+        {
+            e.Fields.TryGetValue("Quest", out var name);
+            if (!string.IsNullOrWhiteSpace(name) && !LooksLikeId(name)) return;
+
+            var id = e.Fields.TryGetValue("QuestId", out var sent) && !string.IsNullOrWhiteSpace(sent) ? sent : name;
+            if (string.IsNullOrWhiteSpace(id)) return;
+
+            var locale = localeService.GetLocaleDb();
+            if (locale.TryGetValue(id + " name", out var localized) && !string.IsNullOrWhiteSpace(localized))
+                e.Fields["Quest"] = localized;
+        }
+        catch (Exception ex) { log.Error("Could not look up the quest name.", ex); }
+    }
+
     public void Publish(RaidEvent eventData)
     {
         try
         {
+            if (eventData.Type == RaidEventType.Quest) FillQuestName(eventData);
             log.Debug($"Publish called: type={eventData.Type}, player={eventData.Player}, map={eventData.Map}, raidTime={eventData.RaidTimeSeconds}s");
             if (eventData.Type == RaidEventType.Loot)
             {

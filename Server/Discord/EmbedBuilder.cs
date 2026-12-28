@@ -11,6 +11,7 @@ public static class EmbedBuilder
         "ValueRaw",
         "ItemColorHex",
         "ItemColorDec",
+        "QuestId",
     };
 
     public static DiscordEmbed Build(RaidEvent e)
